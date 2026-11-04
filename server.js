@@ -1,8 +1,14 @@
 import http from 'node:http'
+import { serveStatic } from './serveStatic.js';
 
 const PORT =  8000
-const server = http.createServer(function(req,res){
 
+const __dirname = import.meta.dirname
+
+const server = http.createServer((req,res)=> {
+
+  serveStatic(__dirname)
+  console.log(serveStatic(__dirname))
 
   res.statusCode = 200
   res.setHeader('Content-Type', 'text/html')

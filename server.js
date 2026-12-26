@@ -5,17 +5,10 @@ const PORT =  8000
 
 const __dirname = import.meta.dirname
 
-const server = http.createServer((req,res)=> {
+const server = http.createServer(async(req,res)=> {
 
-  serveStatic(__dirname)
-  console.log(serveStatic(__dirname))
-
-  res.statusCode = 200
-  res.setHeader('Content-Type', 'text/html')
-  res.end("<html><h1>The server is working</h2></html>"); 
- 
-   
-
+  await serveStatic(req, res, __dirname)
+  
 }); 
 
 server.listen(PORT, () => console.log(`connected on port ${PORT}`))

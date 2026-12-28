@@ -194,3 +194,98 @@ button:hover { background: white; color: #292929; }
 .sighting-card .read-more:hover {
     text-decoration: underline;
 }
+
+/* Sightings container */
+
+#sightings-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Individual cards */
+
+.sighting-card {
+    background-color: white;
+    color: #222;
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    overflow-wrap: anywhere;
+}
+
+/* Date and location */
+
+.sighting-info {
+    display: block;
+    font-size: 0.85rem;
+    color: #444;
+    margin-bottom: 8px;
+}
+
+/* Story title */
+
+.sighting-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+/* Story preview */
+
+.sighting-text {
+    position: relative;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    max-height: 7.5em;
+    overflow: hidden;
+    white-space: pre-wrap;
+}
+
+/* White fading effect */
+
+.sighting-text::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(transparent, white);
+    pointer-events: none;
+}
+
+/* Expanded story */
+
+.sighting-text.expanded {
+    max-height: none;
+}
+
+.sighting-text.expanded::after {
+    display: none;
+}
+
+/* Read more button */
+
+.sighting-card .read-more {
+    display: block;
+    width: fit-content;
+    margin: 15px 0 0 auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: black;
+    font-family: Poppins, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: none;
+    cursor: pointer;
+}
+
+.sighting-card .read-more:hover {
+    text-decoration: underline;
+}
